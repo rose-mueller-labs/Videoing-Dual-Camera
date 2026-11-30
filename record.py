@@ -1,0 +1,58 @@
+import cv2, requests, threading, time
+
+CAMERAS = [
+    {"name": "cam1", "ip": "172.21.123.51", "port": 8554},
+    {"name": "cam2", "ip": "172.26.456.51", "port": 8555},
+]
+
+def gopro_ip(tail):
+    return f"172.2{tail[0]}.1{tail[1:]}.51"
+
+def start_webcam(ip, port):
+    # res=12 -> 1080p, res=7 -> 720p; fov=0 wide
+    requests.get(f"http://{ip}:8080/gopro/webcam/start",
+                 params={"res": 12, "fov": 0, "port": port, "protocol": "TS"},
+                 timeout=5)
+
+def stop_webcam(ip):
+    requests.get(f"http://{ip}:8080/gopro/webcam/stop", timeout=5)
+    requests.get(f"http://{ip}:8080/gopro/webcam/exit", timeout=5)
+
+def run_camera(cam, stop_event):
+    ip = gopro_ip(cam["serial_tail"])
+    start_webcam(ip, cam["port"])
+    time.sleep(2)
+
+    url = f"udp://0.0.0.0:{cam['port']}?overrun_nonfatal=1&fifo_size=50000000"
+    cap = cv2.VideoCapture(url, cv2.CAP_FFMPEG)
+
+    writer = None
+    while not stop_event.is_set():
+        ok, frame = cap.read()
+        if not ok:
+            continue
+
+        if writer is None:
+            h, w = frame.shape[:2]
+            writer = cv2.VideoWriter(f"{cam['name']}.mp4",
+                                     cv2.VideoWriter_fourcc(*"mp4v"),
+                                     30, (w, h))
+        writer.write(frame)
+
+        # --- your OpenCV processing here ---
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        # ...
+
+        cv2.imshow(cam["name"], cv2.resize(frame, (640, 360)))
+        if cv2.waitKey(1) & 0xFF == ord("q"):
+            stop_event.set()
+
+    cap.release()
+    if writer: writer.release()
+    stop_webcam(ip)
+
+stop = threading.Event()
+threads = [threading.Thread(target=run_camera, args=(c, stop)) for c in CAMERAS]
+for t in threads: t.start()
+for t in threads: t.join()
+cv2.destroyAllWindows()
