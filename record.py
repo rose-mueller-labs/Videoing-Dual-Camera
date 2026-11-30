@@ -20,17 +20,26 @@ def stop_webcam(ip):
 
 def run_camera(cam, stop_event):
     ip = cam["ip"]
-    start_webcam(ip, cam["port"])
+    print(f"[{cam['name']}] starting webcam at {ip}")
+    r = requests.get(f"http://{ip}:8080/gopro/webcam/start",
+                     params={"res": 12, "fov": 0, "port": cam["port"], "protocol": "TS"},
+                     timeout=5)
+    print(f"[{cam['name']}] start response: {r.status_code} {r.text}")
     time.sleep(2)
 
     url = f"udp://{cam['local_ip']}:{cam['port']}?overrun_nonfatal=1&fifo_size=50000000"
     cap = cv2.VideoCapture(url, cv2.CAP_FFMPEG)
+    print(f"[{cam['name']}] opened: {cap.isOpened()}")
 
     writer = None
+    n = 0
     while not stop_event.is_set():
         ok, frame = cap.read()
         if not ok:
             continue
+        n += 1
+        if n % 30 == 0:
+            print(f"[{cam['name']}] {n} frames")
 
         if writer is None:
             h, w = frame.shape[:2]
@@ -39,9 +48,7 @@ def run_camera(cam, stop_event):
                                      30, (w, h))
         writer.write(frame)
 
-        # --- your OpenCV processing here ---
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        # ...
+        # add in OpenCV processing here later
 
         cv2.imshow(cam["name"], cv2.resize(frame, (640, 360)))
         if cv2.waitKey(1) & 0xFF == ord("q"):

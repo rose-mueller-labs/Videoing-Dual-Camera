@@ -17,3 +17,21 @@ Check if they respond with:
 $ curl http://172.26.137.51:8080/gopro/camera/info
 $ curl http://172.27.119.51:8080/gopro/camera/info
 ```
+
+Run the script:
+```
+python3 record.py
+```
+
+While that runs, run this in another terminal:
+```
+ls -lh camA.mp4 camB.mp4
+```
+The sizes should grow if it's actually running!
+
+If the windows never appear, do this:
+```
+curl "http://172.26.137.51:8080/gopro/webcam/start?res=12&fov=0&port=8554&protocol=TS"
+ffplay udp://172.26.137.52:8554
+```
+If `ffplay` shows video, the camera side is fine and the problem is in the OpenCV capture. If not, check the firewall (`$ sudo ufw status`) and the camera's USB Connection setting (GoPro Connect). Also remember to press q in a preview window to stop cleanly. Ctrl+C can leave the cameras stuck in webcam mode, in which case run the stop and exit curls or power-cycle them.
