@@ -39,9 +39,8 @@ def run_camera(cam, stop_event):
                                      30, (w, h))
         writer.write(frame)
 
-        # --- your OpenCV processing here ---
+        # OpenCV processing here 
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        # ...
 
         cv2.imshow(cam["name"], cv2.resize(frame, (640, 360)))
         if cv2.waitKey(1) & 0xFF == ord("q"):
