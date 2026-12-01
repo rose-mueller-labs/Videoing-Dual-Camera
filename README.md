@@ -6,7 +6,7 @@ We have two working GoPros and two working cables. Do NOT leave the GoPros plugg
 
 Second, record.py works perfectly and Shreya needs to just add in OpenCV now.
 
-Third, the red cable is BROKEN, don't try using it. LOOK AT THE IMAGES IN `Labels` to know who's GOOD and who's BAD. AND PLEASE SETUP ACCORDING TO `SETUP.jpeg`!!!!!
+Third, the red cable is BROKEN, don't try using it. LOOK AT THE IMAGES IN `Labels` to know who's GOOD and who's BAD. AND PLEASE SETUP ACCORDING TO `SETUP.jpeg`!!!!! BLUE CABLE GOES TO CAM:B AND BLACK CABLE GOES TO CAM:A. AFTER U R DONE, CHARGE THEM TO LIKE 20 ISH PERCENT. BLACK CABLE IS THE ONLY ONE THE CAMERAS CAN CHARGE FROM.
 
 Fourth, this is an extremely power-expensive thing, the cameras went to 1% battery after I did this. They were originally at like 23%.
 
