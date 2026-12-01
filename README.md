@@ -1,10 +1,12 @@
 # Dual Camera Recording Software
 
+## PLEASE READ BELOW!!!!! AND THEN READ THE DIRECTIONS
+
 We have two working GoPros and two working cables. Do NOT leave the GoPros plugged in because then they will DIE. Make sure that you get them unplugged before reaching 80% battery.
 
 Second, record.py works perfectly and Shreya needs to just add in OpenCV now.
 
-Third, the red cable is BROKEN, don't try using it.
+Third, the red cable is BROKEN, don't try using it. LOOK AT THE IMAGES IN `Labels` to know who's GOOD and who's BAD. AND PLEASE SETUP ACCORDING TO `SETUP.jpeg`!!!!!
 
 Fourth, this is an extremely power-expensive thing, the cameras went to 1% battery after I did this. They were originally at like 23%.
 
