@@ -1,0 +1,137 @@
+$ python3 record.py 
+[camA] starting webcam at 172.26.137.51
+[camB] starting webcam at 172.27.119.51
+[camB] start response: 200 {
+        "status": 2,
+        "error": 0
+}
+
+
+[camA] start response: 200 {
+        "status": 2,
+        "error": 0
+}
+
+
+[ WARN:0@32.142] global cap_ffmpeg_impl.hpp:435 _opencv_ffmpeg_interrupt_callback Stream timeout triggered after 30068.829118 ms
+[ WARN:0@32.142] global cap.cpp:212 open VIDEOIO(FFMPEG): backend is generally available but can't be used to capture by name
+[camB] opened: False
+[h264 @ 0x7af17802cdc0] non-existing PPS 0 referenced
+[h264 @ 0x7af17802cdc0] non-existing PPS 0 referenced
+[h264 @ 0x7af17802cdc0] no frame!
+[h264 @ 0x7af17802cdc0] non-existing PPS 0 referenced
+[h264 @ 0x7af17802cdc0] non-existing PPS 0 referenced
+[h264 @ 0x7af17802cdc0] no frame!
+[h264 @ 0x7af17802cdc0] non-existing PPS 0 referenced
+[h264 @ 0x7af17802cdc0] non-existing PPS 0 referenced
+[h264 @ 0x7af17802cdc0] no frame!
+[camA] opened: True
+[h264 @ 0x7af1780ee000] reference picture missing during reorder
+[h264 @ 0x7af1780ee000] Missing reference picture, default is 2
+[h264 @ 0x7af17824eec0] reference picture missing during reorder
+[h264 @ 0x7af17824eec0] Missing reference picture, default is 65543
+[h264 @ 0x7af1780e92c0] reference picture missing during reorder
+[h264 @ 0x7af1780e92c0] Missing reference picture, default is 65544
+[h264 @ 0x7af17806f240] mmco: unref short failure
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/.venv/lib/python3.12/site-packages/cv2/qt/plugins"
+[camA] 30 frames
+[camA] 60 frames
+[camA] 90 frames
+[camA] 120 frames
+[camA] 150 frames
+[camA] 180 frames
+[camA] 210 frames
+[camA] 240 frames
+[camA] 270 frames
+[camA] 300 frames
+[camA] 330 frames
+[camA] 360 frames
+[camA] 390 frames
+[camA] 420 frames
+[camA] 450 frames
+[camA] 480 frames
+[camA] 510 frames
+[camA] 540 frames
+[camA] 570 frames
+[camA] 600 frames
+[camA] 630 frames
+[camA] 660 frames
+[camA] 690 frames
+[camA] 720 frames
+[camA] 750 frames
+[camA] 780 frames
+[camA] 810 frames
+[camA] 840 frames
+[camA] 870 frames
+[camA] 900 frames
+[camA] 930 frames
+[camA] 960 frames
+[camA] 990 frames
+[camA] 1020 frames
+[camA] 1050 frames
+[camA] 1080 frames
+[camA] 1110 frames
+[camA] 1140 frames
+[camA] 1170 frames
+[camA] 1200 frames
+[camA] 1230 frames
+[camA] 1260 frames
+[camA] 1290 frames
+[camA] 1320 frames
+[camA] 1350 frames
+[camA] 1380 frames
+[camA] 1410 frames
+[camA] 1440 frames
+[camA] 1470 frames
+[camA] 1500 frames
+[camA] 1530 frames
+[camA] 1560 frames
+[camA] 1590 frames
+[camA] 1620 frames
+[camA] 1650 frames
+[camA] 1680 frames
+[camA] 1710 frames
+[camA] 1740 frames
+[camA] 1770 frames
+[camA] 1800 frames
+[camA] 1830 frames
+[camA] 1860 frames
+[camA] 1890 frames
+[camA] 1920 frames
+[camA] 1950 frames
+[camA] 1980 frames
+[camA] 2010 frames
+[camA] 2040 frames
+[camA] 2070 frames
+[camA] 2100 frames
+[camA] 2130 frames
+[camA] 2160 frames
+[camA] 2190 frames
+[camA] 2220 frames
+[camA] 2250 frames
+[camA] 2280 frames
+[camA] 2310 frames
+[camA] 2340 frames
+[camA] 2370 frames
+[camA] 2400 frames
+[camA] 2430 frames
+[camA] 2460 frames
+[camA] 2490 frames
+[camA] 2520 frames
+[camA] 2550 frames
+[camA] 2580 frames
+[camA] 2610 frames
+[camA] 2640 frames
+[camA] 2670 frames
+[camA] 2700 frames
+[camA] 2730 frames
+[camA] 2760 frames
+[camA] 2790 frames
+[camA] 2820 frames
+[camA] 2850 frames
+[camA] 2880 frames
+[camA] 2910 frames
+[camA] 2940 frames
+[camA] 2970 frames
+QObject::killTimer: Timers cannot be stopped from another thread
+QObject::~QObject: Timers cannot be stopped from another thread
