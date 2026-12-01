@@ -8,6 +8,8 @@ Third, the red cable is BROKEN, don't try using it.
 
 Fourth, this is an extremely power-expensive thing, the cameras went to 1% battery after I did this. They were originally at like 23%.
 
+FINALLY, to stop recording, click **q** on the keyboard or the x button. DO NOT DO CTRL+C!!!!!
+
 ## Directions
 
 IP Addresses:
