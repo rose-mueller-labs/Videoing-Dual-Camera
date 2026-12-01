@@ -1,3 +1,9 @@
+curl "http://172.27.119.51:8080/gopro/webcam/stop"
+curl "http://172.27.119.51:8080/gopro/webcam/exit"
+curl "http://172.27.119.51:8080/gopro/webcam/start?res=12&fov=0&protocol=TS"
+ffplay udp://172.27.119.52:8554
+
+
 $ python3 record.py 
 [camA] starting webcam at 172.26.137.51
 [camB] starting webcam at 172.27.119.51
