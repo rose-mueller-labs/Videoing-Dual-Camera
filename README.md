@@ -4,9 +4,17 @@
 
 We have two working GoPros and two working cables. Do NOT leave the GoPros plugged in because then they will DIE. Make sure that you get them unplugged before reaching 80% battery.
 
+First, plug in the cameras into each USB cable. If it does not detect (see `ip -br addr` output), then go on the GoPro and follow these instructions:
+
+1. Unplut the camera from the USB cable.
+2. Swipe down and you should see settings.
+3. Swipe left to see two more settings: Connections & SetUp.
+4. Select connetions and scroll down - select restart connections.
+5. Plug the USB cable back in.
+
 Second, record.py works perfectly and Shreya needs to just add in OpenCV now.
 
-Third, the red cable is BROKEN, don't try using it. LOOK AT THE IMAGES IN `Labels` to know who's GOOD and who's BAD. AND PLEASE SETUP ACCORDING TO `SETUP.jpeg`!!!!! BLUE CABLE GOES TO CAM:B AND BLACK CABLE GOES TO CAM:A. AFTER U R DONE, CHARGE THEM TO LIKE 20 ISH PERCENT. BLACK CABLE IS THE ONLY ONE THE CAMERAS CAN CHARGE FROM.
+Third, the red cable is BROKEN, don't try using it
 
 Fourth, this is an extremely power-expensive thing, the cameras went to 1% battery after I did this. They were originally at like 23%.
 
