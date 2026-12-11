@@ -1,15 +1,13 @@
 #include <Arduino.h>
 
-// �␘f␀��␀f␞f`␆␆␆��␀`␆␆␆␘␆`␆x␆��␀␘␆�␀␆␆`␆␆␆��␀��␀��␀��␀~
-
-const int ACTUATOR_PIN = 28;
+const int ACTUATOR_PIN = 13;   // 13 = built-in LED, good for testing. Change to 7 when wiring the actuator.
 bool state = false;
 
 void setActuator(bool on) {
   if (on == state) return;
   state = on;
   digitalWrite(ACTUATOR_PIN, on ? HIGH : LOW);
-  Serial.println(on ? "ON\0\r\n" : "OFF\0\r\n");
+  Serial.println(on ? "ON" : "OFF");
 }
 
 void setup() {
