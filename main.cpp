@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-const int ACTUATOR_PIN = 13;   // 13 = built-in LED, good for testing. Change to 7 when wiring the actuator.
+const int ACTUATOR_PIN = 9;   // matches the header hole the yellow wire is in
 bool state = false;
 
 void setActuator(bool on) {
