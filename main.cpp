@@ -1,13 +1,15 @@
 #include <Arduino.h>
 
-const int ACTUATOR_PIN = 7;
+// �␘f␀��␀f␞f`␆␆␆��␀`␆␆␆␘␆`␆x␆��␀␘␆�␀␆␆`␆␆␆��␀��␀��␀��␀~
+
+const int ACTUATOR_PIN = 28;
 bool state = false;
 
 void setActuator(bool on) {
   if (on == state) return;
   state = on;
   digitalWrite(ACTUATOR_PIN, on ? HIGH : LOW);
-  Serial.println(on ? "ON" : "OFF");
+  Serial.println(on ? "ON\0\r\n" : "OFF\0\r\n");
 }
 
 void setup() {
