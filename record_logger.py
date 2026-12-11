@@ -6,7 +6,7 @@ CAMERAS = [
     {"name": "camA", "ip": "172.26.137.51", "local_ip": "172.26.137.52", "port": 8554},
     {"name": "camB", "ip": "172.27.119.51", "local_ip": "172.27.119.52", "port": 8554},  # enable later
 ]
-SERIAL_PORT = "/dev/ttyACM0" # run: ls /dev/ttyACM* /dev/ttyUSB*
+SERIAL_PORT = "/dev/ttyACM1" # run: ls /dev/ttyACM* /dev/ttyUSB* if  this fails and replace it
 BAUD = 115200
 FPS = 30 # must match the VideoWriter fps
 EVENTS_CSV = "actuator_events.csv"
@@ -45,7 +45,7 @@ def run_serial(stop_event):
     except serial.SerialException as e:
         print(f"[serial] could not open {SERIAL_PORT}: {e}")
         return
-    time.sleep(2)                        # Arduino resets when the port opens
+    time.sleep(2) # Arduino resets when the port opens
     ser.reset_input_buffer()
 
     # Wait until every camera is recording (give up waiting after 30 s)
@@ -59,7 +59,7 @@ def run_serial(stop_event):
         ser.close()
         return
 
-    ser.write(b"S")                      # start the actuator cycle
+    ser.write(b"S") # start the actuator cycle
     print("[serial] sent START")
 
     while not stop_event.is_set():
@@ -67,9 +67,9 @@ def run_serial(stop_event):
         if line in ("ON", "OFF"):
             log_event(line)
 
-    ser.write(b"X")                      # stop and switch the actuator off
+    ser.write(b"X") # stop and switch the actuator off
     end = time.time() + 0.5
-    while time.time() < end:             # catch the final OFF
+    while time.time() < end: # catch the final OFF
         line = ser.readline().decode(errors="ignore").strip().upper()
         if line in ("ON", "OFF"):
             log_event(line)
@@ -105,8 +105,7 @@ def run_camera(cam, stop_event):
 
         if writer is None:
             h, w = frame.shape[:2]
-            writer = cv2.VideoWriter(f"{name}.mp4", cv2.VideoWriter_fourcc(*"mp4v"),
-                                     FPS, (w, h))
+            writer = cv2.VideoWriter(f"{name}.mp4", cv2.VideoWriter_fourcc(*"mp4v"), FPS, (w, h))
         writer.write(frame)
         n += 1
         if n % 150 == 0:
