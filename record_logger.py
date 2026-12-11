@@ -6,13 +6,13 @@ CAMERAS = [
     {"name": "camA", "ip": "172.26.137.51", "local_ip": "172.26.137.52", "port": 8554},
     {"name": "camB", "ip": "172.27.119.51", "local_ip": "172.27.119.52", "port": 8554},  # enable later
 ]
-SERIAL_PORT = "COM3"        # Linux/Mac: "/dev/ttyACM0" or "/dev/tty.usbmodem..."
+SERIAL_PORT = "/dev/ttyACM0" # or "/dev/tty.usbmodem..."
 BAUD = 115200
 FPS = 30                    # must match the VideoWriter fps
 EVENTS_CSV = "actuator_events.csv"
 
 frames = {}
-frame_counts = {}           # frames written per camera so far
+frame_counts = {} # frames written per camera so far
 lock = threading.Lock()
 
 # ---- Event logging ----
