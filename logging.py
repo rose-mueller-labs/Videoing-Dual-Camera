@@ -4,7 +4,7 @@ from datetime import datetime
 # ---- Config ----
 CAMERAS = [
     {"name": "camA", "ip": "172.26.137.51", "local_ip": "172.26.137.52", "port": 8554},
-    # {"name": "camB", "ip": "172.27.119.51", "local_ip": "172.27.119.52", "port": 8554},  # enable later
+    {"name": "camB", "ip": "172.27.119.51", "local_ip": "172.27.119.52", "port": 8554},  # enable later
 ]
 SERIAL_PORT = "COM3"        # Linux/Mac: "/dev/ttyACM0" or "/dev/tty.usbmodem..."
 BAUD = 115200
