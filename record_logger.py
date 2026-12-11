@@ -45,9 +45,31 @@ def run_serial(stop_event):
     except serial.SerialException as e:
         print(f"[serial] could not open {SERIAL_PORT}: {e}")
         return
-    time.sleep(2) # Arduino resets when the port opens but arduino circuit isn'tw orking for some reason
+    time.sleep(2)                        # Arduino resets when the port opens
     ser.reset_input_buffer()
+
+    # Wait until every camera is recording (give up waiting after 30 s)
+    deadline = time.time() + 30
+    while not stop_event.is_set() and time.time() < deadline:
+        with lock:
+            if all(frame_counts.get(c["name"], 0) > 0 for c in CAMERAS):
+                break
+        time.sleep(0.1)
+    if stop_event.is_set():
+        ser.close()
+        return
+
+    ser.write(b"S")                      # start the actuator cycle
+    print("[serial] sent START")
+
     while not stop_event.is_set():
+        line = ser.readline().decode(errors="ignore").strip().upper()
+        if line in ("ON", "OFF"):
+            log_event(line)
+
+    ser.write(b"X")                      # stop and switch the actuator off
+    end = time.time() + 0.5
+    while time.time() < end:             # catch the final OFF
         line = ser.readline().decode(errors="ignore").strip().upper()
         if line in ("ON", "OFF"):
             log_event(line)
