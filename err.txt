@@ -1,0 +1,63 @@
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (1/1), done.
+remote: Total 3 (delta 2), reused 3 (delta 2), pack-reused 0 (from 0)
+Unpacking objects: 100% (3/3), 278 bytes | 278.00 KiB/s, done.
+From https://github.com/rose-mueller-labs/Videoing-Dual-Camera
+   e603957..02d70dc  main       -> origin/main
+Updating e603957..02d70dc
+Fast-forward
+ logging.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+(.venv) drosophila-lab@drosophila-lab-OptiPlex-SFF-Plus-7020:/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera$ python3 logging.py 
+Traceback (most recent call last):
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/logging.py", line 1, in <module>
+    import cv2, requests, threading, time, csv, serial
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/.venv/lib/python3.12/site-packages/requests/__init__.py", line 45, in <module>
+    import urllib3
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/.venv/lib/python3.12/site-packages/urllib3/__init__.py", line 8, in <module>
+    import logging
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/logging.py", line 1, in <module>
+    import cv2, requests, threading, time, csv, serial
+ModuleNotFoundError: No module named 'serial'
+(.venv) drosophila-lab@drosophila-lab-OptiPlex-SFF-Plus-7020:/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera$ pip3 install serial
+Collecting serial
+  Downloading serial-0.0.97-py2.py3-none-any.whl.metadata (889 bytes)
+Collecting future>=0.17.1 (from serial)
+  Downloading future-1.0.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting pyyaml>=3.13 (from serial)
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting iso8601>=0.1.12 (from serial)
+  Downloading iso8601-2.1.0-py3-none-any.whl.metadata (3.7 kB)
+Downloading serial-0.0.97-py2.py3-none-any.whl (40 kB)
+Downloading future-1.0.0-py3-none-any.whl (491 kB)
+Downloading iso8601-2.1.0-py3-none-any.whl (7.5 kB)
+Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 20.2 MB/s  0:00:00
+Installing collected packages: pyyaml, iso8601, future, serial
+Successfully installed future-1.0.0 iso8601-2.1.0 pyyaml-6.0.4 serial-0.0.97
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+(.venv) drosophila-lab@drosophila-lab-OptiPlex-SFF-Plus-7020:/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera$ python3 logging.py 
+Traceback (most recent call last):
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/logging.py", line 1, in <module>
+    import cv2, requests, threading, time, csv, serial
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/.venv/lib/python3.12/site-packages/requests/__init__.py", line 45, in <module>
+    import urllib3
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/.venv/lib/python3.12/site-packages/urllib3/__init__.py", line 8, in <module>
+    import logging
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/logging.py", line 1, in <module>
+    import cv2, requests, threading, time, csv, serial
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/.venv/lib/python3.12/site-packages/serial/__init__.py", line 10, in <module>
+    from . import utilities, abc, model, marshal, errors, properties, meta, hooks, test, request
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/.venv/lib/python3.12/site-packages/serial/utilities/__init__.py", line 5, in <module>
+    compatibility.backport()  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/.venv/lib/python3.12/site-packages/serial/utilities/compatibility.py", line 28, in backport
+    exec(BACKWARDS_COMPATIBILITY_IMPORTS, frame.f_globals, frame.f_locals)
+  File "<string>", line 4, in <module>
+  File "/media/drosophila-lab/GenomicsModels/Videoing-Dual-Camera/.venv/lib/python3.12/site-packages/future/standard_library/__init__.py", line 77, in <module>
+    flog = logging.getLogger('future_stdlib')
+           ^^^^^^^^^^^^^^^^^
+AttributeError: partially initialized module 'logging' has no attribute 'getLogger' (most likely due to a circular import)
