@@ -1,21 +1,21 @@
 import cv2, requests, threading, time, csv, serial
 from datetime import datetime
 
-# ---- Config ----
+# config don't touch it
 CAMERAS = [
     {"name": "camA", "ip": "172.26.137.51", "local_ip": "172.26.137.52", "port": 8554},
     {"name": "camB", "ip": "172.27.119.51", "local_ip": "172.27.119.52", "port": 8554},  # enable later
 ]
-SERIAL_PORT = "/dev/ttyACM0" # or "/dev/tty.usbmodem..."
+SERIAL_PORT = "/dev/ttyACM0" # run: ls /dev/ttyACM* /dev/ttyUSB*
 BAUD = 115200
-FPS = 30                    # must match the VideoWriter fps
+FPS = 30 # must match the VideoWriter fps
 EVENTS_CSV = "actuator_events.csv"
 
 frames = {}
 frame_counts = {} # frames written per camera so far
 lock = threading.Lock()
 
-# ---- Event logging ----
+# logger
 event_file = open(EVENTS_CSV, "w", newline="")
 event_writer = csv.writer(event_file)
 header = ["wall_time", "event"]
@@ -24,17 +24,17 @@ for c in CAMERAS:
 event_writer.writerow(header)
 
 def log_event(event):
-    t = time.time()                      # stamp immediately
+    t = time.time() # stamper
     with lock:
         counts = dict(frame_counts)
     row = [datetime.fromtimestamp(t).isoformat(timespec="milliseconds"), event]
     for c in CAMERAS:
         n = counts.get(c["name"], 0)
         if n > 0:
-            idx = n - 1                  # index of the most recent frame written
+            idx = n - 1 # index of the most recent frame written
             row += [idx, round(idx / FPS, 3)]
         else:
-            row += ["", ""]              # camera hasn't started recording yet
+            row += ["", ""] # camera hasn't started recording yet
     event_writer.writerow(row)
     event_file.flush()
     print("[actuator]", row)
@@ -45,7 +45,7 @@ def run_serial(stop_event):
     except serial.SerialException as e:
         print(f"[serial] could not open {SERIAL_PORT}: {e}")
         return
-    time.sleep(2)                        # Arduino resets when the port opens
+    time.sleep(2) # Arduino resets when the port opens but arduino circuit isn'tw orking for some reason
     ser.reset_input_buffer()
     while not stop_event.is_set():
         line = ser.readline().decode(errors="ignore").strip().upper()
@@ -53,7 +53,7 @@ def run_serial(stop_event):
             log_event(line)
     ser.close()
 
-# ---- Camera ----
+# cam (same as record)
 def api(ip, path, **params):
     return requests.get(f"http://{ip}:8080/gopro/webcam/{path}", params=params, timeout=5)
 
@@ -92,7 +92,7 @@ def run_camera(cam, stop_event):
 
         with lock:
             frames[name] = frame
-            frame_counts[name] = n       # published AFTER the frame is written
+            frame_counts[name] = n # published AFTER the frame is written
 
     cap.release()
     if writer:
@@ -102,7 +102,7 @@ def run_camera(cam, stop_event):
     except requests.RequestException:
         pass
 
-# ---- Run ----
+# run
 stop = threading.Event()
 threads = [threading.Thread(target=run_camera, args=(c, stop)) for c in CAMERAS]
 serial_thread = threading.Thread(target=run_serial, args=(stop,))
