@@ -1,4 +1,4 @@
-import cv2, requests, threading, time
+import cv2, requests, threading, time, csv, pandas
 
 CAMERAS = [
     {"name": "camA", "ip": "172.26.137.51", "local_ip": "172.26.137.52", "port": 8554},
