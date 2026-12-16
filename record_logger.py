@@ -1,43 +1,67 @@
+
 import cv2, requests, threading, time, csv, serial
 from datetime import datetime
 
 # config don't touch it
 CAMERAS = [
     {"name": "camA", "ip": "172.26.137.51", "local_ip": "172.26.137.52", "port": 8554},
-    {"name": "camB", "ip": "172.27.119.51", "local_ip": "172.27.119.52", "port": 8554},  # enable later
+    {"name": "camB", "ip": "172.27.119.51", "local_ip": "172.27.119.52", "port": 8554},
 ]
-SERIAL_PORT = "/dev/ttyACM1" # run: ls /dev/ttyACM* /dev/ttyUSB* if  this fails and replace it
+SERIAL_PORT = "/dev/ttyACM1" # run: ls /dev/ttyACM* /dev/ttyUSB* if this fails and replace it
 BAUD = 115200
 FPS = 30 # must match the VideoWriter fps
-EVENTS_CSV = "actuator_events.csv"
+
+# ==================================================
+# OUTPUT FILE NAMES (MODIFY BEFORE EACH EXPERIMENT)
+# Do not include .mp4 or .csv in the names!!
+# ==================================================
+
+OUTPUT_NAMES = {
+    "camA": "...",
+    "camB": "...",
+}
+
+# == SCRIPT ==
+
+VIDEO_FILES = {name: f"{v}.mp4" for name, v in OUTPUT_NAMES.items()}
+CSV_FILES = {name: f"{v}.csv" for name, v in OUTPUT_NAMES.items()}
 
 frames = {}
 frame_counts = {} # frames written per camera so far
 lock = threading.Lock()
 
 # logger
-event_file = open(EVENTS_CSV, "w", newline="")
-event_writer = csv.writer(event_file)
-header = ["wall_time", "event"]
+event_files = {}
+event_writers = {}
+
 for c in CAMERAS:
-    header += [f"{c['name']}_frame", f"{c['name']}_video_s"]
-event_writer.writerow(header)
+    name = c["name"]
+    event_files[name] = open(CSV_FILES[name], "w", newline="")
+    event_writers[name] = csv.writer(event_files[name])
+    event_writers[name].writerow(["wall_time", "event", f"{name}_frame", f"{name}_video_s"])
 
 def log_event(event):
     t = time.time() # stamper
     with lock:
         counts = dict(frame_counts)
-    row = [datetime.fromtimestamp(t).isoformat(timespec="milliseconds"), event]
+
     for c in CAMERAS:
-        n = counts.get(c["name"], 0)
+        name = c["name"]
+        row = [
+            datetime.fromtimestamp(t).isoformat(timespec="milliseconds"),
+            event
+        ]
+
+        n = counts.get(name, 0)
         if n > 0:
             idx = n - 1 # index of the most recent frame written
             row += [idx, round(idx / FPS, 3)]
         else:
             row += ["", ""] # camera hasn't started recording yet
-    event_writer.writerow(row)
-    event_file.flush()
-    print("[actuator]", row)
+
+        event_writers[name].writerow(row)
+        event_files[name].flush()
+        print(f"[actuator][{name}]", row)
 
 def run_serial(stop_event):
     try:
@@ -105,7 +129,7 @@ def run_camera(cam, stop_event):
 
         if writer is None:
             h, w = frame.shape[:2]
-            writer = cv2.VideoWriter(f"{name}.mp4", cv2.VideoWriter_fourcc(*"mp4v"), FPS, (w, h))
+            writer = cv2.VideoWriter(VIDEO_FILES[name], cv2.VideoWriter_fourcc(*"mp4v"), FPS, (w, h) )
         writer.write(frame)
         n += 1
         if n % 150 == 0:
@@ -146,5 +170,8 @@ stop.set()
 for t in threads:
     t.join()
 serial_thread.join()
-event_file.close()
+
+for f in event_files.values():
+    f.close()
+
 cv2.destroyAllWindows()
