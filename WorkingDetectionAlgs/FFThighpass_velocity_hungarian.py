@@ -54,7 +54,7 @@ RECOVERY_THRESHOLD = DISTANCE_THRESHOLD * 2
 
 FLYING_SPEED_THRESHOLD = 15 # px/frame speed they gotta go to be flying
 
-STOP_SEC = 60 # seconds of video to process per clip
+STOP_SEC = 300 # seconds of video to process per clip
 
 # FFT params
 HP_CUTOFF = 0.02 # cycles/pixel, Gaussian sigma of the low-pass that gets REMOVED (0.02 ~ 50px period)
